@@ -83,7 +83,7 @@ export default function DemoPage({ contactOnly = false } = {}) {
       const telephone = phoneInput.current?.getInstance();
       if (!telephone) throw new Error('Esperá un momento e intentá nuevamente.');
       await telephone.promise.catch(() => {});
-      if (!telephone.getSelectedCountryData()?.iso2) throw new Error('Seleccioná el país de tu teléfono.');
+      if (!telephone.getSelectedCountry()?.iso2) throw new Error('Seleccioná el país de tu teléfono.');
       if (!telephone.isValidNumber()) throw new Error('Ingresá un teléfono válido para el país seleccionado.');
       const request = {
         ...Object.fromEntries(form),
