@@ -140,9 +140,9 @@ export default function DemoPage({ contactOnly = false } = {}) {
       <link rel="canonical" href={contactOnly ? 'https://demo.zuzudev.pro/' : 'https://zuzudev.pro/demo'} />
     </Helmet>
     <Header />
-    <main className="demo-page min-h-screen px-5 pb-64 pt-32 text-slate-100 lg:pb-24" style={{ '--demo-background': `url("${demoBackground}")` }}>
-      <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-10 lg:grid-cols-2">
-        <div className="min-w-0">
+    <main className="demo-page min-h-screen px-3 pb-10 pt-20 text-slate-100 sm:px-5 lg:pb-16 lg:pt-24" style={{ '--demo-background': `url("${demoBackground}")` }}>
+      <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="min-w-0 order-2 lg:order-1">
           <p className="mb-4 text-sm font-medium text-sky-300">ERP para empresas y comercios</p>
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Probá cómo se organiza tu negocio.</h1>
           <p className="mt-6 text-lg leading-relaxed text-slate-300">Ventas, stock, caja y clientes en un mismo lugar, desde tu computadora o celular.</p>
@@ -151,7 +151,7 @@ export default function DemoPage({ contactOnly = false } = {}) {
           </ul>
           <p className="mt-8 text-sm leading-relaxed text-slate-400">{automatic ? 'Identificate con Google para crear tu demo. Al volver, encontrarás la misma empresa con los cambios que hayas guardado.' : 'Estamos preparando el acceso a las demos. Dejanos tus datos y te contactaremos por correo para continuar con la activación.'}</p>
         </div>
-        <section aria-label="Solicitud de demo" className="has-glass-surface liquid-glass-light min-w-0 rounded-3xl p-6 sm:p-8"><GlassSurfaceLayer />
+        <section aria-label="Solicitud de demo" className="has-glass-surface liquid-glass-light demo-signup-panel order-1 min-w-0 rounded-3xl p-4 sm:p-5 lg:order-2"><GlassSurfaceLayer />
           {demo ? <div role="status" className="space-y-4">
             <h2 className="text-2xl font-semibold">{demo.status === 'ready' ? 'Tu demo está lista' : demo.status === 'expired' ? 'Tu demo venció' : demo.status === 'failed' ? 'No pudimos preparar tu demo' : 'Estamos preparando tu empresa'}</h2>
             {['pending', 'provisioning'].includes(demo.status) && <DemoPreparation status={demo.status} />}
@@ -162,11 +162,11 @@ export default function DemoPage({ contactOnly = false } = {}) {
             <CheckCircle2 className="size-9 text-sky-300" />
             <h2 className="text-2xl font-semibold">Recibimos tu solicitud</h2>
             <p className="leading-relaxed text-slate-300">Te contactaremos al correo que ingresaste para continuar con tu demo.</p>
-          </div> : <form onSubmit={submit} className="space-y-5">
+          </div> : <form onSubmit={submit} className="demo-signup-form space-y-3">
             <h2 className="text-2xl font-semibold">{automatic ? 'Creá tu demo privada' : 'Solicitá tu demo'}</h2>
             {(!automatic || method === 'email') && <Field label="Correo electrónico" name="email" type="email" autoComplete="email" inputMode="email" maxLength={160} />}
             {verification && <Field label="Código recibido por correo" name="code" inputMode="numeric" pattern="[0-9]{8}" minLength={8} maxLength={8} />}
-            <p className="text-sm leading-relaxed text-slate-400">Tu correo será tu usuario. Podrás elegir una contraseña al activar el acceso.</p>
+            <p className="text-sm leading-relaxed text-slate-400">Tu correo será tu usuario. Elegí tu contraseña al entrar.</p>
             <DemoPhoneInput ref={phoneInput} />
             <Field label="Nombre de tu empresa" name="businessName" autoComplete="organization" maxLength={120} />
             <label className="block text-sm font-medium" htmlFor="demo-industry">Rubro
@@ -176,15 +176,15 @@ export default function DemoPage({ contactOnly = false } = {}) {
               </select>
             </label>
             <div className="hidden" aria-hidden="true"><input name="companyWebsite" tabIndex={-1} autoComplete="off" /></div>
-            <p className="text-sm leading-relaxed text-slate-400">Usaremos estos datos para gestionar tu solicitud y contactarte sobre la demo. Podés solicitar su eliminación escribiendo a <a className="break-all text-sky-300 underline" href="mailto:administracion@zuzudev.pro">administracion@zuzudev.pro</a>.</p>
+            <p className="text-sm leading-relaxed text-slate-400">Usamos tus datos para gestionar la demo. Para eliminarlos, escribí a <a className="break-all text-sky-300 underline" href="mailto:administracion@zuzudev.pro">administracion@zuzudev.pro</a>.</p>
             <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm leading-relaxed text-slate-300">
               <input className="mt-1 size-5 shrink-0 accent-sky-400" name="marketingConsent" type="checkbox" />
-              Quiero recibir novedades de zuzudev por correo. Puedo darme de baja cuando quiera.
+              Quiero recibir novedades por correo. Puedo darme de baja.
             </label>
             {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
             <Button type="submit" name="method" value="email" disabled={status === 'sending' || !methods.email} className="min-h-12 w-full whitespace-normal bg-sky-200 font-semibold text-slate-950 hover:bg-sky-100">{status === 'sending' ? 'Continuando…' : verification ? 'Verificar correo' : 'Crear demo con usuario y contraseña'}<ArrowRight className="ml-2 size-4" /></Button>
-            {!methods.email && <p className="text-sm text-slate-400">El alta por correo está en preparación. Falta configurar el envío del código de verificación.</p>}
-            {!verification && <div className="space-y-4 border-t border-slate-600 pt-5">
+            {!methods.email && <p className="text-sm text-slate-400">Alta por correo en preparación.</p>}
+            {!verification && <div className="space-y-3 border-t border-slate-600 pt-3">
               <Button type="submit" name="method" value="google" disabled={status === 'sending' || !methods.google} className="min-h-12 w-full bg-white font-semibold text-slate-950 hover:bg-slate-100"><GoogleIcon />Continuar con Google</Button>
             </div>}
             {automatic && <button type="button" onClick={returnToDemo} disabled={status === 'sending'} className="min-h-11 w-full text-sm text-sky-200 underline underline-offset-4">Ya tengo una demo. Ingresar con Google</button>}

@@ -6,6 +6,44 @@
   background-size: 820px auto;
 }
 
+.demo-signup-form > p,
+.demo-signup-form .demo-phone-field > p {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.demo-signup-form input:not([type="checkbox"]),
+.demo-signup-form select,
+.demo-signup-form button {
+  min-height: 44px;
+}
+
+.demo-signup-form label > input:not([type="checkbox"]),
+.demo-signup-form label > select,
+.demo-signup-form .demo-phone-field > div {
+  margin-top: 4px;
+}
+
+.demo-signup-form > h2 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 639px) {
+  .demo-signup-panel {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .demo-signup-form {
+    --tw-space-y-reverse: 0;
+  }
+
+  .demo-signup-form > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 10px;
+  }
+}
+
 @media (min-width: 1024px) {
   .demo-page {
     background-size: 100% auto;

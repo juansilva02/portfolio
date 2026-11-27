@@ -39,7 +39,7 @@ const DemoPhoneInput = forwardRef(function DemoPhoneInput(props, ref) {
         }}
       />
     </div>
-    <p id="demo-phone-help" className="mt-2 text-sm leading-relaxed text-slate-400">Ingresá tu número sin el prefijo internacional. Si hace falta, cambiá el país desde la bandera.</p>
+    <p id="demo-phone-help" className="mt-2 text-sm leading-relaxed text-slate-400">Sin prefijo internacional. Elegí el país desde la bandera.</p>
   </div>;
 });
 
