@@ -12,6 +12,12 @@
   line-height: 1.4;
 }
 
+.demo-privacy-text {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: none;
+}
+
 .demo-signup-form input:not([type="checkbox"]),
 .demo-signup-form select,
 .demo-signup-form button {

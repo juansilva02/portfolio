@@ -176,7 +176,7 @@ export default function DemoPage({ contactOnly = false } = {}) {
               </select>
             </label>
             <div className="hidden" aria-hidden="true"><input name="companyWebsite" tabIndex={-1} autoComplete="off" /></div>
-            <p className="text-sm leading-relaxed text-slate-400">Usamos tus datos para gestionar la demo. Para eliminarlos, escribí a <a className="break-all text-sky-300 underline" href="mailto:administracion@zuzudev.pro">administracion@zuzudev.pro</a>.</p>
+            <p className="demo-privacy-text text-sm leading-relaxed text-slate-400">Usamos tus datos para gestionar la demo. Para eliminarlos, escribí a <a className="inline-block whitespace-nowrap text-sky-300 underline" href="mailto:info@zuzudev.com">info@zuzudev.com</a>.</p>
             <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm leading-relaxed text-slate-300">
               <input className="mt-1 size-5 shrink-0 accent-sky-400" name="marketingConsent" type="checkbox" />
               Quiero recibir novedades por correo. Puedo darme de baja.
