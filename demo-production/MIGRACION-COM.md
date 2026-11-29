@@ -47,6 +47,8 @@ Se verificaron HTTPS del portal, Autreach y servicios del VPS; los healthchecks 
 
 Las redirecciones Vercel de `.pro` a `.com` son temporales (307). API/webhooks anteriores se mantienen durante la transición. Las cookies son por host: volver a iniciar sesión al cambiar de dominio.
 
+La simulación de renovación Certbot de los cuatro certificados del VPS aprobó, con recarga de Nginx configurada. El portal llegó al selector de cuentas de Google para `zuzudev.com` sin error de callback; falta completar el acceso con la cuenta del titular.
+
 ## Pendientes de cierre
 
 1. Reingreso real con Google y persistencia de Autreach bajo `.com`; alta de otra empresa y prueba autenticada de archivos.
