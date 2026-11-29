@@ -27,7 +27,7 @@ const WebPageAssembly3D = () => {
             <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
             <div className="ml-2 flex flex-1 items-center gap-2 rounded-md border border-white/5 bg-slate-900/70 px-2.5 py-1">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-400 animate-pulse" />
-              <span className="font-mono text-[10px] text-slate-400">zuzudev.pro</span>
+              <span className="font-mono text-[10px] text-slate-400">zuzudev.com</span>
             </div>
           </div>
 

@@ -49,7 +49,7 @@ const CotizarPage = () => {
     extrasSeleccionados.length ? extrasSeleccionados.map((e) => e.nombre).join(', ') : 'ninguno'
   }. Estimado del cotizador: ${rango[0]}–${rango[1]} USD. Quiero una cotización exacta.`;
 
-  const linkWhatsApp = `https://wa.me/541136952045?text=${encodeURIComponent(`Hola Juan, usé el cotizador de zuzudev.pro. ${resumen}`)}`;
+  const linkWhatsApp = `https://wa.me/541136952045?text=${encodeURIComponent(`Hola Juan, usé el cotizador de zuzudev.com. ${resumen}`)}`;
   const linkContacto = `/contact?service=cotizacion&detalle=${encodeURIComponent(resumen)}`;
 
   return (
@@ -60,7 +60,7 @@ const CotizarPage = () => {
           name="description"
           content="Cotizador online: estimá el precio de tu landing page, sitio web, tienda online, automatización con n8n o solución con IA según la complejidad del proyecto."
         />
-        <link rel="canonical" href="https://zuzudev.pro/cotizar" />
+        <link rel="canonical" href="https://zuzudev.com/cotizar" />
       </Helmet>
 
       <div className="min-h-screen relative overflow-hidden">

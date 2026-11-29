@@ -8,7 +8,7 @@ function Portal() {
   const { pathname, search, hash } = useLocation();
   const showForm = pathname === '/' || pathname === '/demo';
   useEffect(() => {
-    if (!showForm) window.location.replace('https://zuzudev.pro' + pathname + search + hash);
+    if (!showForm) window.location.replace('https://zuzudev.com' + pathname + search + hash);
   }, [showForm, pathname, search, hash]);
   return showForm ? <DemoPage /> : null;
 }

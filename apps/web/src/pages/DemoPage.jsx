@@ -97,7 +97,7 @@ export default function DemoPage({ contactOnly = false } = {}) {
         if (prepared.error) throw new Error(prepared.error);
         Object.assign(request, prepared.fields);
       }
-      if (!automatic) throw new Error('La activación está temporalmente en preparación. Contactanos a administracion@zuzudev.pro.');
+      if (!automatic) throw new Error('La activación está temporalmente en preparación. Contactanos a info@zuzudev.com.');
       const response = await fetch(verification ? '/api/demo/verify' : '/api/demo/start', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -137,7 +137,7 @@ export default function DemoPage({ contactOnly = false } = {}) {
     <Helmet>
       <title>Solicitá tu demo del ERP | zuzudev</title>
       <meta name="description" content="Solicitá una demo privada del ERP de zuzudev para tu empresa. Ventas, stock, caja y clientes desde tu celular." />
-      <link rel="canonical" href={contactOnly ? 'https://demo.zuzudev.pro/' : 'https://zuzudev.pro/demo'} />
+      <link rel="canonical" href={contactOnly ? 'https://demo.zuzudev.com/' : 'https://zuzudev.com/demo'} />
     </Helmet>
     <Header />
     <main className="demo-page min-h-screen px-3 pb-10 pt-20 text-slate-100 sm:px-5 lg:pb-16 lg:pt-24" style={{ '--demo-background': `url("${demoBackground}")` }}>

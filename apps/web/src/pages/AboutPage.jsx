@@ -61,7 +61,7 @@ const AboutPage = () => {
           name="description"
           content="Conoce a Juan Silva, desarrollador web freelance en Buenos Aires. React, automatizacion, software para empresas y enfoque real en negocio."
         />
-        <link rel="canonical" href="https://zuzudev.pro/about" />
+        <link rel="canonical" href="https://zuzudev.com/about" />
       </Helmet>
 
       <div className="min-h-screen">

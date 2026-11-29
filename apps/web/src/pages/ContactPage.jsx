@@ -64,7 +64,7 @@ const servicePresets = {
     headline: 'Recibí tu cotización exacta',
     helper: 'Vi tu estimación del cotizador. Contame un poco más de tu negocio y te paso el presupuesto final.',
     subject: 'Quiero una cotización exacta (usé el cotizador)',
-    message: 'Usé el cotizador de zuzudev.pro y quiero avanzar con una cotización exacta.',
+    message: 'Usé el cotizador de zuzudev.com y quiero avanzar con una cotización exacta.',
   },
   'consulta-general': {
     badge: 'Consulta general',
@@ -186,7 +186,7 @@ const ContactPage = () => {
       <Helmet>
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription} />
-        <link rel="canonical" href="https://zuzudev.pro/contact" />
+        <link rel="canonical" href="https://zuzudev.com/contact" />
       </Helmet>
 
       <div className="min-h-screen relative overflow-hidden">
@@ -361,10 +361,10 @@ const ContactPage = () => {
                       <div>
                         <h3 className="text-slate-100 font-semibold mb-1">Correo</h3>
                         <a
-                          href="mailto:administracion@zuzudev.pro"
+                          href="mailto:info@zuzudev.com"
                           className="text-slate-300 hover:text-slate-100 transition-colors duration-200"
                         >
-                          administracion@zuzudev.pro
+                          info@zuzudev.com
                         </a>
                       </div>
                     </div>

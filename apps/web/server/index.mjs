@@ -135,7 +135,7 @@ const getMailConfig = () => {
   const smtpPort = Number(process.env.SMTP_PORT || 587);
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
-  const to = process.env.CONTACT_TO_EMAIL || 'administracion@zuzudev.pro';
+  const to = process.env.CONTACT_TO_EMAIL || 'info@zuzudev.com';
   const from = process.env.CONTACT_FROM_EMAIL || user;
 
   if (!host || !user || !pass || !from || !to) {

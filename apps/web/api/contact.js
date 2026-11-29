@@ -91,11 +91,11 @@ export default async function handler(req, res) {
         : `[Contacto zuzudev] Nuevo mensaje de ${envio.name}`;
       await transporter.sendMail({
         from: CONTACT_FROM_EMAIL || SMTP_USER,
-        to: CONTACT_TO_EMAIL || 'administracion@zuzudev.pro',
+        to: CONTACT_TO_EMAIL || 'info@zuzudev.com',
         replyTo: envio.email,
         subject: asunto,
         text: [
-          'Nuevo mensaje desde zuzudev.pro',
+          'Nuevo mensaje desde zuzudev.com',
           '',
           `Nombre: ${envio.name}`,
           `Email: ${envio.email}`,
@@ -106,7 +106,7 @@ export default async function handler(req, res) {
         ].join('\n'),
         html: `
           <div style="font-family: Arial, sans-serif; color: #0f172a; line-height: 1.6;">
-            <h2>Nuevo mensaje desde zuzudev.pro</h2>
+            <h2>Nuevo mensaje desde zuzudev.com</h2>
             <p><strong>Nombre:</strong> ${escaparHtml(envio.name)}</p>
             <p><strong>Email:</strong> ${escaparHtml(envio.email)}</p>
             <p><strong>Asunto:</strong> ${escaparHtml(envio.subject || 'Sin asunto')}</p>
@@ -127,7 +127,7 @@ export default async function handler(req, res) {
       const r = await fetch(process.env.N8N_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ origen: 'zuzudev.pro', ...envio }),
+        body: JSON.stringify({ origen: 'zuzudev.com', ...envio }),
       });
       webhookEnviado = r.ok;
     } catch (e) {
@@ -138,7 +138,7 @@ export default async function handler(req, res) {
   if (!emailEnviado && !webhookEnviado) {
     return res.status(500).json({
       ok: false,
-      message: 'No se pudo procesar el mensaje. Escribime directo a administracion@zuzudev.pro.',
+      message: 'No se pudo procesar el mensaje. Escribime directo a info@zuzudev.com.',
     });
   }
 

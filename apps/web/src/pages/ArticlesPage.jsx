@@ -21,7 +21,7 @@ const ArticlesPage = () => {
           name="description"
           content="Te comparto mis ideas sobre desarrollo web freelance en Argentina, programación React, automatización n8n y sitios que convierten mejor."
         />
-        <link rel="canonical" href="https://zuzudev.pro/articles" />
+        <link rel="canonical" href="https://zuzudev.com/articles" />
       </Helmet>
 
       <div className="min-h-screen">

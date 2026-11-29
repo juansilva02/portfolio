@@ -58,7 +58,7 @@ const HeroBootLine = ({ onComplete, skip = false }) => {
       <span className="mx-1 h-3 w-px bg-slate-600/50" />
       <span className="whitespace-nowrap">
         <span className="hidden text-emerald-400 sm:inline">visitante@</span>
-        <span className="text-emerald-400">zuzudev.pro</span>
+        <span className="text-emerald-400">zuzudev.com</span>
         <span className="text-slate-500">:</span>
         <span className="text-sky-400">~</span>
         <span className="text-slate-500">$ </span>

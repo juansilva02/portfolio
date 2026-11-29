@@ -27,7 +27,7 @@ const ArticleDetailPage = () => {
       <Helmet>
         <title>{article.seoTitle} | zuzudev</title>
         <meta name="description" content={article.metaDescription} />
-        <link rel="canonical" href={`https://zuzudev.pro/articles/${article.slug}`} />
+        <link rel="canonical" href={`https://zuzudev.com/articles/${article.slug}`} />
       </Helmet>
 
       <div className="min-h-screen">

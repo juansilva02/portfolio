@@ -10,7 +10,7 @@ console.log(
   'color:#34d399;font-family:monospace;font-size:13px;'
 );
 console.log(
-  '%c✓ Hola dev curioso. Este portfolio está hecho con React + Vite + Tailwind + framer-motion.\n→ ¿Trabajamos juntos? administracion@zuzudev.pro',
+  '%c✓ Hola dev curioso. Este portfolio está hecho con React + Vite + Tailwind + framer-motion.\n→ ¿Trabajamos juntos? info@zuzudev.com',
   'color:#7dd3fc;font-family:monospace;font-size:12px;'
 );
 /* eslint-enable no-console */

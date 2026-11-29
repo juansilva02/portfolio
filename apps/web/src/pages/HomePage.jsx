@@ -19,7 +19,7 @@ const HomePage = () => {
           name="description"
           content="Desarrollador web freelance en Argentina. Landing pages en 48 hs, React, automatizacion n8n, software para empresas y SaaS desde Buenos Aires."
         />
-        <link rel="canonical" href="https://zuzudev.pro/" />
+        <link rel="canonical" href="https://zuzudev.com/" />
       </Helmet>
       <div className="min-h-screen">
         <Header />

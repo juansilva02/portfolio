@@ -23,7 +23,7 @@ const ProjectsPage = () => {
           name="description"
           content="Proyectos reales de un desarrollador web freelance en Argentina: React, ecommerce, sitios corporativos, portfolios y soluciones web para empresas."
         />
-        <link rel="canonical" href="https://zuzudev.pro/projects" />
+        <link rel="canonical" href="https://zuzudev.com/projects" />
       </Helmet>
 
       <div className="min-h-screen relative overflow-hidden">
