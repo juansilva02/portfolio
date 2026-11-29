@@ -36,7 +36,9 @@ if not any(certs.iterdir()):
             .add_extension(x509.BasicConstraints(ca=False, path_length=None), critical=True)
             .add_extension(x509.ExtendedKeyUsage([ExtendedKeyUsageOID.SERVER_AUTH]), critical=False)
             .add_extension(x509.SubjectAlternativeName([x509.DNSName('demo.zuzudev.pro'),
-                x509.DNSName('*.demo.zuzudev.pro'), x509.DNSName('auth-proxy')]), critical=False)
+                x509.DNSName('*.demo.zuzudev.pro'), x509.DNSName('demo.zuzudev.com'),
+                x509.DNSName('*.demo.zuzudev.com'), x509.DNSName('auth-demos.zuzudev.com'),
+                x509.DNSName('api-demos.zuzudev.com'), x509.DNSName('auth-proxy')]), critical=False)
             .sign(ca_key, hashes.SHA256()))
     # The signing key is discarded. Only Nginx receives the leaf's private key.
     (certs / 'ca.crt').write_bytes(ca.public_bytes(serialization.Encoding.PEM))
@@ -48,7 +50,7 @@ if not all((certs / item).is_file() for item in ('ca.crt', 'local.crt', 'local.k
 if not (root / '.env').exists():
     (root / '.env').write_text('ERP_ROOT='+args.erp_root.resolve().as_posix()+'\nGOOGLE_OAUTH_FILE='
         +args.google_client.resolve().as_posix()+'\nAPI_IMAGE=zd-demo-local-api:dev\n'
-        +'WEB_IMAGE=zd-demo-local-web:dev\nMAX_DEMOS=2\n', encoding='utf-8')
+        +'WEB_IMAGE=zd-demo-local-web:dev\nMAX_DEMOS=15\n', encoding='utf-8')
 subprocess.run(['docker', 'volume', 'create', 'zd-demo-production-ca'], check=True, capture_output=True)
 # API containers receive the public CA only, under the path they already trust.
 subprocess.run(['docker', 'run', '--rm', '-v', str(certs)+':/source:ro',

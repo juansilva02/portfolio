@@ -6,7 +6,15 @@ La home presenta el sistema de gestión comercial con una preview de Ventas, Sto
 
 Documentación actualizada el **12 de noviembre de 2026**. La puesta en producción del aprovisionamiento usa Docker local con Cloudflare Tunnel y requiere completar DNS, certificados y validación pública.
 
-Sitio en producción: **https://zuzudev.pro**
+Sitio en producción: **https://zuzudev.com**
+
+## Dominios vigentes — 28 de noviembre de 2026
+
+Portfolio: [zuzudev.com](https://zuzudev.com). Portal: [demo.zuzudev.com](https://demo.zuzudev.com). Empresas: `empresa.demo.zuzudev.com`. ERP permanente: [erp.zuzudev.com](https://erp.zuzudev.com). Contacto público: `info@zuzudev.com`.
+
+Cloudflare administra DNS; Vercel sirve los frontends. Las APIs y altas de demos entran por el túnel en `api-demos.zuzudev.com` y `auth-demos.zuzudev.com`. La capacidad productiva es de 15 demos y la vigencia de 20 días desde disponibilidad. El ingreso con Google está habilitado; al entrar el titular elige su contraseña. Los códigos por correo siguen pendientes de SMTP.
+
+La migración de infraestructura está aplicada. Falta cerrar el ingreso real OAuth después del corte y la verificación de Minecraft; los endpoints anteriores se conservan. Ver [operación y transición de dominios](demo-production/MIGRACION-COM.md). Las secciones de ensayos locales más abajo conservan sus límites y arquitectura de referencia.
 
 ## Stack
 
@@ -64,7 +72,7 @@ Variables de entorno (ver `apps/web/.env.example`) — en producción se cargan 
 
 ```text
 SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS
-CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL   # destino: administracion@zuzudev.pro
+CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL   # destino: info@zuzudev.com
 N8N_WEBHOOK_URL                        # opcional
 ```
 
@@ -112,7 +120,7 @@ Vercel (proyecto `portfolio-web`), autodeploy desde `main`.
 
 ## Pendientes / próximos pasos
 
-- [ ] Publicar el circuito de creación de demos mediante Docker local y Cloudflare Tunnel y configurar DNS y TLS wildcard para `*.demo.zuzudev.pro`.
+- [x] Publicar frontend de demos en Vercel, API/altas mediante Cloudflare Tunnel y HTTPS wildcard para `*.demo.zuzudev.com`.
 - [ ] Definir capacidad productiva, respaldos y política de eliminación de datos al finalizar las demos.
 - [ ] Implementar invitaciones de empleados a la misma empresa y vincular sus identidades a usuarios de esa base.
 - [ ] Conectar la automatización de campañas y la baja de novedades al consentimiento registrado.
@@ -148,7 +156,7 @@ El acceso **Ya tengo una demo** permite volver a identificar al propietario. Una
 
 - Una empresa llamada `Mi Empresa` recibe una dirección como `https://mi-empresa.demo.localhost:8443/login`. Los acentos se transliteran y los espacios pasan a guiones.
 - Si el nombre está ocupado, se asigna un sufijo como `mi-empresa-2`. La reserva es única y transaccional.
-- El formato previsto para producción es `https://miempresa.demo.zuzudev.pro/login`, mediante `DEMO_ORIGIN_TEMPLATE=https://{subdomain}.demo.zuzudev.pro` y el proxy, DNS y HTTPS correspondientes.
+- El formato previsto para producción es `https://miempresa.demo.zuzudev.com/login`, mediante `DEMO_ORIGIN_TEMPLATE=https://{subdomain}.demo.zuzudev.com` y el proxy, DNS y HTTPS correspondientes.
 - El enlace comercial mantiene el formato `/demo/d-empresa/d-identificador` y abre el origen exclusivo de la empresa. Las direcciones locales antiguas con identificador largo redirigen al subdominio legible.
 - Las bases, archivos, redes y secretos se separan por empresa. La API emite una cookie limitada a su host y comprueba sus propias sesiones. Los archivos subidos de las demos requieren una sesión válida.
 - El cambio de host requiere iniciar sesión nuevamente. La migración del nombre conserva los volúmenes, la fecha de disponibilidad y el vencimiento.

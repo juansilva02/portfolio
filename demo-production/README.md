@@ -1,3 +1,5 @@
+> Estado actual: ver [migración a .com](MIGRACION-COM.md). El portal y los frontends están en Vercel; este documento conserva los ensayos históricos.
+
 # Entrada HTTPS de producción en Docker
 
 El origen de producción está separado del ensayo local. Nginx sirve el portfolio compilado y recibe HTTPS en `127.0.0.1:9444`. El servicio cloudflared de Windows puede conectarse a ese puerto; no se publica en la red local ni se abren puertos del router. El portal previsto es `https://demo.zuzudev.pro/demo` y cada empresa usa `https://miempresa.demo.zuzudev.pro`.

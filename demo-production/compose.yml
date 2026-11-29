@@ -7,7 +7,7 @@ services:
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
     environment:
-      BROKER_ORIGIN: https://demo.zuzudev.pro
+      BROKER_ORIGIN: https://demo.zuzudev.com
       BROKER_PATH: /auth
       BROKER_INSTANCES: '{}'
       BROKER_PROVIDERS: '{}'
@@ -15,8 +15,8 @@ services:
       DEMO_GATEWAY_SECRET: ${DEMO_GATEWAY_SECRET:-}
       DEMO_FRONTEND_MODE: ${DEMO_FRONTEND_MODE:-docker}
       ENABLE_DEMO_SIGNUP: '1'
-      DEMO_PORTAL_ORIGIN: https://demo.zuzudev.pro
-      DEMO_ORIGIN_TEMPLATE: https://{subdomain}.demo.zuzudev.pro
+      DEMO_PORTAL_ORIGIN: https://demo.zuzudev.com
+      DEMO_ORIGIN_TEMPLATE: https://{subdomain}.demo.zuzudev.com
     volumes:
       - control-data:/data
       - ${GOOGLE_OAUTH_FILE:?Set GOOGLE_OAUTH_FILE}:/run/secrets/google.json:ro
@@ -35,6 +35,8 @@ services:
     networks: [control]
     depends_on: [broker]
   worker:
+    # Public HTTPS readiness must not depend on stale negative answers from the LAN resolver.
+    dns: [8.8.8.8, 1.1.1.1]
     profiles: [provisioning]
     build:
       context: ../demo-local
